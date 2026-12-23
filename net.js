@@ -62,11 +62,13 @@ const reqs={};for(const p of pl)reqs[p.handle]=p;for(const [i,p] of Object.entri
 const feeds={};for(const [h,r] of Object.entries(fd?.feeds||{}))feeds[h]={h,j:r.map(x=>[x[0],x[1],x[2],x[3],...(fd.meta?.[x[4]]||['','','','']).slice(0,4),x[5]||'',x[6]||''])};
 /* Geteilte Sammlungen kommen zuerst, neuere Einträge überschreiben sie */
 const im={};for(const [i,v] of Object.entries(X?.fp_imp||{})){const [h,t]=i.split('|');if(!im[h]||+t>im[h].t)im[h]={t:+t,r:[]};if(+t==im[h].t)im[h].r.push(...v.r)}
-for(const [h,v] of Object.entries(im)){const f=feeds[h]??={h,j:[]};f.j=[...v.r,...f.j]}
+for(const [h,v] of Object.entries(im)){const f=feeds[h]??={h,j:[]},rd=new Set(f.j.filter(a=>a[3]).map(a=>String(a[0]).toLowerCase()+a[1]));/* Das Sehdatum aus Letterboxd geht vor */f.j=[...v.r.map(a=>rd.has(String(a[0]).toLowerCase()+a[1])?Object.assign([...a],{3:''}):a),...f.j]}
 /* In der App eingetragene Filme: der neueste Stand je Film gilt */
-const lg={};for(const [i,v] of Object.entries(X?.fp_log||{})){const [h,t]=i.split('|'),k=h+'|'+v.r[0]+'|'+v.r[1];if(!lg[k]||+t>lg[k].t)lg[k]={h,t:+t,...v}}
+const lg={};N.eigen=(h,f)=>Object.values(lg).some(v=>v.h==h&&!v.x&&v.r[0]==f.t);for(const [i,v] of Object.entries(X?.fp_log||{})){const [h,t]=i.split('|'),k=h+'|'+v.r[0]+'|'+v.r[1];if(!lg[k]||+t>lg[k].t)lg[k]={h,t:+t,...v}}
 for(const v of Object.values(lg)){const f=feeds[v.h]??={h:v.h,j:[]};f.j=f.j.filter(a=>a[0]!=v.r[0]||a[1]!=v.r[1]);if(!v.x)f.j.push(v.r)}
 const duels={};for(const [id,d] of Object.entries(du)){const o={...d,id};if(N.gated&&Array.isArray(o.h))o.h=o.h.filter(x=>reqs[x]);duels[id]=o}
+/* Geänderter Zeitraum: die neueste Änderung gilt */
+for(const [i,z] of Object.entries(X?.fp_dzeit||{}).sort((a,b)=>a[0].split('|')[1]-b[0].split('|')[1])){const d=duels[i.split('|')[0]],D=/^\d{4}-\d\d-\d\d$/;if(d&&D.test(z.from)&&D.test(z.to)&&z.from<=z.to)Object.assign(d,{from:z.from,to:z.to})}
 const joins={};for(const j of Object.values(jo))(joins[j.d]??=[]).push(j.h);
 return{reqs,feeds,duels,joins,base:bd?.base,lists:fd?.lists||{},meta:mt||{},recs:rc,sync:fd?{at:fd.at}:null,online:N.gated?!!X:!!fp}}
 return Object.assign(N,{load,lookup,money,find})})();
