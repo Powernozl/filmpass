@@ -66,7 +66,7 @@ for(const [h,v] of Object.entries(im)){const f=feeds[h]??={h,j:[]};f.j=[...v.r,.
 /* In der App eingetragene Filme: der neueste Stand je Film gilt */
 const lg={};for(const [i,v] of Object.entries(X?.fp_log||{})){const [h,t]=i.split('|'),k=h+'|'+v.r[0]+'|'+v.r[1];if(!lg[k]||+t>lg[k].t)lg[k]={h,t:+t,...v}}
 for(const v of Object.values(lg)){const f=feeds[v.h]??={h:v.h,j:[]};f.j=f.j.filter(a=>a[0]!=v.r[0]||a[1]!=v.r[1]);if(!v.x)f.j.push(v.r)}
-const duels={};for(const [id,d] of Object.entries(du))duels[id]={...d,id};
+const duels={};for(const [id,d] of Object.entries(du)){const o={...d,id};if(N.gated&&Array.isArray(o.h))o.h=o.h.filter(x=>reqs[x]);duels[id]=o}
 const joins={};for(const j of Object.values(jo))(joins[j.d]??=[]).push(j.h);
 return{reqs,feeds,duels,joins,base:bd?.base,lists:fd?.lists||{},meta:mt||{},recs:rc,sync:fd?{at:fd.at}:null,online:N.gated?!!X:!!fp}}
 return Object.assign(N,{load,lookup,money,find})})();
