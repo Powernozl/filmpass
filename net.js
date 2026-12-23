@@ -50,13 +50,15 @@ N.player=(h,name,lb,neu)=>N.gated?put('fp_players',h+'|'+Date.now(),{name,lb}):l
 N.log=(h,r,x)=>N.gated&&h?put('fp_log',h+'|'+Date.now()+'|'+Math.random().toString(36).slice(2,6),{r,x:x?1:0}):null;
 /* Ganze Sammlung mit der Runde teilen, in Paketen. Das neueste Teilen gilt. */
 N.share=async(h,L)=>{if(!N.gated||!h)return false;const t=Date.now();let p=[],z=0,n=0;const go=async()=>{if(!p.length)return true;const ok=await put('fp_imp',h+'|'+t+'|'+n++,{r:p});p=[];z=0;return ok};for(const f of L){const l=te.encode(JSON.stringify(f)).length+1;if(z+l>5500&&!await go())return false;p.push(f);z+=l}return go()};
+/* Falsch eingetragene Profile, als Prüfsumme (siehe tools/sync.py) */
+N.weg=async h=>['90f59d438e83a02827d843cc'].includes([...new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode(h)))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24));
 N.invite=u=>u+'#rein-'+KC;N.add=put;
 async function load(){const n=u=>json(u,{cache:'no-store'}),s=(p,f)=>p.catch(()=>f);let bd=null,X={};
 const rt=await fetch('data/runde.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'',()=>'');N.gated=rt.length>40;
 if(N.gated){let c='';try{c=localStorage.popcode||''}catch{}if(!c)return{gate:'zu'};await keyOf(c);try{bd=await dec(rt.trim())}catch{return{gate:'falsch'}}N.short=bd.short||{};X=await s(xlist(),null)}
 const x=c=>N.gated?Promise.resolve(X?.[c]||{}):list(c);
 const [fd,pl,fp,du,jo,mt,rc]=await Promise.all([bd||s(n('data/feeds.json'),null),bd?bd.players:s(n('data/players.json'),[]),s(x('fp_players'),null),s(x('fp_duels'),{}),s(x('fp_joins'),{}),s(json('data/meta.json'),{}),s(x('fp_recs'),{})]);
-const reqs={};for(const p of pl)reqs[p.handle]=p;for(const [i,p] of Object.entries(fp||{}).sort((a,b)=>(+a[0].split('|')[1]||0)-(+b[0].split('|')[1]||0))){const h=i.split('|')[0];if(N.gated)reqs[h]={handle:h,name:p.name||'',lb:p.lb||''};else reqs[h]??={handle:h,name:p.name||''}}
+const reqs={};for(const p of pl)reqs[p.handle]=p;for(const [i,p] of Object.entries(fp||{}).sort((a,b)=>(+a[0].split('|')[1]||0)-(+b[0].split('|')[1]||0))){const h=i.split('|')[0];if(N.gated)reqs[h]={handle:h,name:p.name||'',lb:p.lb?.[0]=='~'?N.short?.[p.lb.slice(1)]||p.lb:p.lb||''};else reqs[h]??={handle:h,name:p.name||''}}
 const feeds={};for(const [h,r] of Object.entries(fd?.feeds||{}))feeds[h]={h,j:r.map(x=>[x[0],x[1],x[2],x[3],...(fd.meta?.[x[4]]||['','','','']).slice(0,4),x[5]||'',x[6]||''])};
 /* Geteilte Sammlungen kommen zuerst, neuere Einträge überschreiben sie */
 const im={};for(const [i,v] of Object.entries(X?.fp_imp||{})){const [h,t]=i.split('|');if(!im[h]||+t>im[h].t)im[h]={t:+t,r:[]};if(+t==im[h].t)im[h].r.push(...v.r)}

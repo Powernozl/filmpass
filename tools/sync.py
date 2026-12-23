@@ -29,6 +29,10 @@ def crypt():
     def dec(s): b = base64.b64decode(s); return json.loads(a.decrypt(b[:12], b[12:], None))
     return enc, dec
 
+# Falsch eingetragene Profile (als Prüfsumme). Sie bleiben draußen, solange sich niemand mit der Einladung neu damit anmeldet.
+RAUS = {"90f59d438e83a02827d843cc"}
+def weg(h): import hashlib; return hashlib.sha256(h.encode()).hexdigest()[:24] in RAUS
+
 def fire(c):
     out, token = {}, ""
     while True:
@@ -55,6 +59,19 @@ def players(db, dec=None):
                 if v["c"] == "fp_players": h, t = v["i"].split("|"); R.append((int(t), h, v["o"]))
             for _, h, o in sorted(R, key=lambda r: r[0]): out[h] = {"handle": h, "name": str(o.get("name", ""))[:30], "lb": str(o.get("lb") or "")}
         except Exception as e: print("Neue Anmeldungen nicht lesbar:", str(e)[:80]); full = False
+    neu = {h for _, h, _o in R} if dec and full else set()
+    if not dec or full: out = {h: p for h, p in out.items() if not weg(h) or h in neu}
+    short = db.setdefault("short", {})
+    for p in out.values():  # Kurzlinks aus der Letterboxd-App (boxd.it) einmal auflösen
+        c = p["lb"][1:] if re.fullmatch(r"~\w{2,12}", p["lb"]) else ""
+        if c and c not in short:
+            class Halt(urllib.request.HTTPRedirectHandler):
+                def redirect_request(self, *a): return None
+            try: urllib.request.build_opener(Halt).open(urllib.request.Request("https://boxd.it/" + c, headers=UA), timeout=20)
+            except Exception as e:
+                m = re.fullmatch(r"https://letterboxd\.com/(\w+)/?", (getattr(e, "headers", None) or {}).get("Location") or "")
+                if m: short[c] = m[1].lower()
+        if c in short: p["lb"] = short[c]
     ok = lambda s: re.fullmatch(r"[a-z0-9_]{2,30}", s)
     return full, dict([(h, p) for h, p in out.items() if ok(h) and not p["name"].startswith("*")][:MAX])
 
@@ -155,9 +172,12 @@ def main():
         s = ROOT / "p/short.json"; db["short"] = json.loads(s.read_text("utf-8")) if s.exists() else {}
     meta, lists, errors, ok, new = db.setdefault("meta", {}), db.setdefault("lists", {}), {}, 0, 0
     L, T = "{https://letterboxd.com}", "{https://themoviedb.org}"
-    full, P = players(db, dec)
+    full, P = players(db, dec); src = db.setdefault("src", {})
     for d in (db["feeds"], lists):  # wer sich abmeldet, verschwindet auch hier
         for h in [h for h in d if full and h not in P]: del d[h]
+    for h, q in P.items():  # anderes Letterboxd-Profil verbunden: alte Einträge verwerfen
+        if src.get(h, q["lb"]) != q["lb"]: db["feeds"].pop(h, None); lists.pop(h, None)
+        src[h] = q["lb"]
     for h, q in P.items():
         if not q["lb"] or not re.fullmatch(r"[a-z0-9_]{2,30}", q["lb"]) or q["lb"].startswith("pk__"): continue
         try: root = ET.fromstring(get(f"https://letterboxd.com/{q['lb']}/rss/"))
