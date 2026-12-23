@@ -55,7 +55,7 @@ N.weg=async h=>['90f59d438e83a02827d843cc'].includes([...new Uint8Array(await cr
 N.invite=u=>u+'#rein-'+KC;N.add=put;
 async function load(){const n=u=>json(u,{cache:'no-store'}),s=(p,f)=>p.catch(()=>f);let bd=null,X={};
 const rt=await fetch('data/runde.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'',()=>'');N.gated=rt.length>40;
-if(N.gated){let c='';try{c=localStorage.popcode||''}catch{}if(!c)return{gate:'zu'};await keyOf(c);try{bd=await dec(rt.trim())}catch{return{gate:'falsch'}}N.short=bd.short||{};X=await s(xlist(),null)}
+if(N.gated){let c='';try{c=localStorage.popcode||''}catch{}if(!c)return{gate:'zu'};await keyOf(c);try{bd=await dec(rt.trim())}catch{return{gate:'falsch'}}N.short=bd.short||{};N.fehl={...bd.errors};for(const h in bd.errors||{})N.fehl[h+'|lb']=bd.src?.[h];X=await s(xlist(),null)}
 const x=c=>N.gated?Promise.resolve(X?.[c]||{}):list(c);
 const [fd,pl,fp,du,jo,mt,rc]=await Promise.all([bd||s(n('data/feeds.json'),null),bd?bd.players:s(n('data/players.json'),[]),s(x('fp_players'),null),s(x('fp_duels'),{}),s(x('fp_joins'),{}),s(json('data/meta.json'),{}),s(x('fp_recs'),{})]);
 const reqs={};for(const p of pl)reqs[p.handle]=p;for(const [i,p] of Object.entries(fp||{}).sort((a,b)=>(+a[0].split('|')[1]||0)-(+b[0].split('|')[1]||0))){const h=i.split('|')[0];if(N.gated)reqs[h]={handle:h,name:p.name||'',lb:p.lb?.[0]=='~'?N.short?.[p.lb.slice(1)]||p.lb:p.lb||''};else reqs[h]??={handle:h,name:p.name||''}}
