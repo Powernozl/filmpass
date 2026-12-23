@@ -1,0 +1,579 @@
+# Motive für die Plakate. „Titel=Symbol“ gilt für einen Film, „wort:Symbol“ für jedes Vorkommen im Titel, „@Genre:Symbol,Symbol“ als Rückfall.
+# Symbole: https://game-icons.net (CC BY 3.0). Danach: python3 tools/motive.py
+The Hunger Games=bow-arrow
+The Hunger Games: Sunrise on the Reaping=bow-arrow
+The Hunger Games: Catching Fire=fire-dash
+The Hunger Games: Mockingjay – Part 1=raven
+The Hunger Games: Mockingjay – Part 2=raven
+The Hunger Games: The Ballad of Songbirds & Snakes=snake
+The Other Side=door
+The Love Hypothesis=erlenmeyer
+Verity=quill-ink
+Ghost Song=ghost
+Spider-Man: Brand New Day=spider-web
+Spider-Man: Into the Spider-Verse=spider-web
+The Odyssey=trireme
+Jim Queen=biceps
+Fatherland=suitcase
+The Mandalorian and Grogu=spaceship
+Teenage Sex and Death at Camp Miasma=camping-tent
+The Punisher: One Last Kill=pistol-gun
+Backrooms=doorway
+The Devil Wears Prada=stiletto
+The Devil Wears Prada 2=stiletto
+Bitter Christmas=pine-tree
+Louis Theroux: Inside the Manosphere=microphone
+Project Hail Mary=astronaut-helmet
+Rose=rose
+28 Years Later=biohazard
+28 Weeks Later=biohazard
+28 Days Later=biohazard
+28 Years Later: The Bone Temple=skull-crossed-bones
+Avatar: Fire and Ash=volcano
+Zootopia 2=fox
+Marty Supreme=ping-pong-bat
+Whispers in the Woods=forest
+Good Luck, Have Fun, Don't Die=clover
+One Battle After Another=molotov
+Nuremberg=gavel
+Hamnet=quill-ink
+La Grazia=scales
+My Oxford Year=graduate-cap
+Queens of the Dead=shambling-zombie
+Nouvelle Vague=film-spool
+Sinners=guitar
+A Working Man=gears
+William Tell=crossbow
+The Substance=syringe
+Muzzle=jumping-dog
+All of Us Strangers=block-house
+Meg 2: The Trench=shark-jaws
+Perfect Days=broom
+Anatomy of a Fall=falling
+Past Lives=two-shadows
+Bullet Train=railway
+Aftersun=sunset
+The Northman=viking-longhouse
+Drive My Car=city-car
+The Lighthouse=lighthouse
+Portrait of a Lady on Fire=flame
+System Crasher=shouting
+The Mustang=horse-head
+The Greatest Showman=juggler
+Papillon=butterfly
+Shot Caller=imprisoned
+A Prayer Before Dawn=boxing-glove
+Split=broken-heart-zone
+The Magnificent Seven=revolver
+Arrival=conversation
+Your Name.=comet-spark
+The Revenant=bear-head
+Mad Max: Fury Road=tire-iron-cross
+The Witch=goat
+The Hobbit: The Battle of the Five Armies=crossed-swords
+The Hobbit: The Desolation of Smaug=dragon-head
+The Hobbit: An Unexpected Journey=hobbit-door
+The Physician=mortar
+Suck Me Shakespeer=teacher
+Starred Up=prisoner
+The Wind Rises=biplane
+Sharknado=tornado
+Only Lovers Left Alive=fangs
+Metro=subway
+Skyfall=target-shot
+Ice Age=mammoth
+Ice Age: Continental Drift=iceberg
+Ice Age: Dawn of the Dinosaurs=diplodocus
+Ice Age: The Meltdown=mammoth
+Immortals=spartan-helmet
+Captain America: The First Avenger=round-shield
+Rango=gecko
+Black Swan=swan
+Inception=spinning-top
+Black Death=plague-doctor-profile
+Tucker and Dale vs. Evil=chainsaw
+Twilight=apple-core
+The Twilight Saga: New Moon=moon
+Red Zora=pirate-flag
+Surf's Up=penguin
+Déjà Vu=stopwatch
+Casino Royale=poker-hand
+The Fountain=tree-roots
+Tales from Earthsea=wizard-staff
+Pan's Labyrinth=maze
+Piter FM=radio-tower
+Batman Begins=bat
+Kingdom of Heaven=templar-shield
+Barbie as The Princess & the Pauper=tiara
+Collateral=city-car
+Kill Bill: The Whole Bloody Affair=katana
+The Lost Chapter: Yuki's Revenge=katana
+The Notebook=love-letter
+Howl's Moving Castle=castle
+Eternal Sunshine of the Spotless Mind=brain
+The Lord of the Rings: The Return of the King=crown
+The Lord of the Rings: The Two Towers=castle-ruins
+The Lord of the Rings: The Fellowship of the Ring=ring
+Oldboy=claw-hammer
+X2=wolverine-claws
+X-Men=wolverine-claws
+Hero=swordwoman
+Equilibrium=pill
+Lilo & Stitch=flower-hat
+Spirited Away=bathtub
+Shrek=ogre
+Ginger Snaps=werewolf
+Requiem for a Dream=medicines
+The Hurricane=boxing-glove
+Fight Club=fist
+American History X=barbed-wire
+Quest for Camelot=broadsword
+The Devil's Advocate=horned-skull
+Perfect Blue=shattered-glass
+Princess Mononoke=wolf-head
+Face/Off=duality-mask
+Lost Highway=road
+Independence Day=ufo
+Dead Man Walking=handcuffed
+Se7en=cardboard-box
+La Haine=time-bomb
+Braveheart=broadsword
+Before Sunrise=railway
+The Shawshank Redemption=miner
+Pulp Fiction=hamburger
+Carlito's Way=palm-tree
+Jurassic Park=dinosaur-rex
+Ocean Waves=big-wave
+Orlando=quill
+Terminator 2: Judgment Day=android-mask
+The Terminator=android-mask
+Total Recall=mars-pathfinder
+Pretty Woman=boots
+Pet Sematary=graveyard
+Akira=full-motorcycle-helmet
+Grave of the Fireflies=candle-flame
+My Neighbor Totoro=umbrella
+Hellraiser=cube
+Fair Game=crosshair
+The Hitcher=road
+Come and See=screaming
+Nausicaä of the Valley of the Wind=hang-glider
+Blade Runner=cyborg-face
+Conan the Barbarian=barbarian
+Moscow Does Not Believe in Tears=ushanka
+Cruising=police-badge
+Stalker=railway
+Autumn Sonata=grand-piano
+Rocky=boxing-glove
+The Exorcist=crucifix
+Three Wishes for Cinderella=slippers
+Ivan Vasilyevich Changes His Profession=time-trap
+Johnny Got His Gun=hospital
+Persona=duality
+White Nights=snowing
+The Cranes Are Flying=heron
+The Seventh Seal=chess-knight
+The Hunt=deer
+Nosferatu=vampire-dracula
+Werwulf=werewolf
+Vertigo=stairs
+The Cat=cat
+Wild Strawberries=strawberry
+Tenet=hourglass
+Possible Love=hearts
+2001: A Space Odyssey=menhir
+Lost in Translation=microphone
+Nightcrawler=video-camera
+Psycho=bloody-sword
+Love in the Afternoon=coffee-cup
+Parasite=stairs
+I Saw the TV Glow=tv
+The Zone of Interest=chimney
+The Grand Budapest Hotel=key
+Everything Everywhere All at Once=donut
+The Outrun=wave-crest
+Moonlight=moon
+The Irony of Fate, or Enjoy Your Bath!=bathtub
+Solaris=ringed-planet
+Porco Rosso=biplane
+Castle in the Sky=floating-crystal
+Shutter Island=lighthouse
+Andrei Rublev=church
+Mirror=mirror-mirror
+Ivan's Childhood=well
+Nostalgia=candle-flame
+The Sacrifice=burning-tree
+The Ascent=snowing
+Battleship Potemkin=battleship
+Strike=factory
+October (Ten Days that Shook the World)=star-flag
+Man with a Movie Camera=film-projector
+Alexander Nevsky=frozen-block
+Dersu Uzala=tiger
+Viy=coffin
+The Golden Bear=bear-head
+Hedgehog in the Fog=hedgehog
+Aelita=ringed-planet
+Metropolis=robot-golem
+M=chalk-outline-murder
+Paris Is Burning=drama-masks
+No Other Land=olive
+Paradise Now=dynamite
+5 Broken Cameras=photo-camera
+The Battle of Algiers=dynamite
+Jeanne Dielman, 23, quai du Commerce, 1080 Bruxelles=potato
+Cléo from 5 to 7=clockwork
+Daisies=daisy
+The Piano=grand-piano
+Titane=car-wheel
+Raw=meat
+Persepolis=hood
+Lady Bird=church
+Little Women=quill-ink
+Barbie=high-heel
+Nomadland=caravan
+The Hurt Locker=time-bomb
+Point Break=big-wave
+American Psycho=battered-axe
+The Babadook=top-hat
+Fish Tank=fishbone
+Wadjda=cycling
+Capernaum=person-in-bed
+Vagabond=boots
+Wanda=shiny-purse
+Moonstruck=moon
+wolf:wolf-head
+werewolf:werewolf
+wolves:wolf-howl
+moon:moon
+sun:sun
+star:falling-star
+stars:falling-star
+love:hearts
+heart:heart-organ
+hearts:hearts
+death:grim-reaper
+dead:skull-crossed-bones
+die:tombstone
+kill:bloody-sword
+killer:bloody-sword
+murder:chalk-outline-murder
+blood:drop
+night:night-sky
+nights:night-sky
+day:sundial
+days:sundial
+train:railway
+station:railway
+road:road
+way:road
+street:street-light
+streets:street-light
+house:house
+home:house
+city:modern-city
+town:village
+village:village
+castle:castle
+king:crown
+queen:crown
+princess:tiara
+prince:crown
+war:tank
+battle:crossed-swords
+soldier:pickelhaube
+soldiers:pickelhaube
+army:tank
+fire:flame
+burning:flame
+ashes:flame
+water:big-wave
+sea:big-wave
+ocean:big-wave
+river:river
+island:island
+ship:sailboat
+boat:sailboat
+sky:cloud-ring
+wind:whirlwind
+storm:lightning-storm
+rain:raining
+snow:snowing
+ice:iceberg
+winter:snowing
+summer:sunflower
+autumn:oak-leaf
+spring:sprout
+flower:flowers
+flowers:flowers
+rose:rose
+roses:rose
+garden:sprout
+tree:oak
+trees:forest
+forest:forest
+woods:forest
+bird:swallow
+birds:swallow
+dog:sitting-dog
+dogs:sitting-dog
+cat:cat
+horse:horse-head
+horses:horse-head
+fish:flatfish
+tiger:tiger-head
+lion:lion
+bear:bear-head
+monkey:monkey
+snake:snake
+spider:spider-web
+butterfly:butterfly
+girl:person
+girls:three-friends
+boy:person
+boys:three-friends
+woman:female
+women:female
+man:male
+men:male
+mother:female
+father:male
+sister:two-shadows
+sisters:two-shadows
+brother:two-shadows
+brothers:two-shadows
+daughter:person
+son:person
+child:kite
+children:kite
+baby:baby-bottle
+family:family-house
+bride:diamond-ring
+wedding:diamond-ring
+marriage:diamond-ring
+wife:diamond-ring
+husband:diamond-ring
+kiss:lips
+lips:lips
+eye:eyeball
+eyes:eyeball
+hand:hand
+hands:hand
+face:duality-mask
+body:body-swapping
+dream:night-sleep
+dreams:night-sleep
+sleep:night-sleep
+ghost:ghost
+ghosts:ghost
+devil:horned-skull
+evil:horned-skull
+hell:horned-skull
+god:sunbeams
+angel:angel-wings
+angels:angel-wings
+heaven:sunbeams
+saint:angel-wings
+prayer:prayer
+church:church
+witch:witch-flight
+witches:witch-flight
+magic:magic-hat
+vampire:vampire-dracula
+zombie:shambling-zombie
+monster:spiked-dragon-head
+dragon:dragon-head
+robot:robot-golem
+space:rocket
+planet:ringed-planet
+earth:world
+world:world
+gun:revolver
+guns:revolver
+knife:switchblade
+sword:broadsword
+bomb:time-bomb
+prison:imprisoned
+escape:exit-door
+police:police-badge
+law:gavel
+justice:scales
+money:cash
+gold:gold-bar
+golden:gold-bar
+silver:coins
+diamond:cut-diamond
+black:dark-squad
+red:drop
+school:teacher
+teacher:teacher
+letter:love-letter
+letters:love-letter
+book:book-cover
+diary:notebook
+story:open-book
+tale:open-book
+tales:open-book
+song:musical-notes
+songs:musical-notes
+music:musical-notes
+piano:grand-piano
+dance:ballerina-shoes
+dancer:ballerina-shoes
+dancing:ballerina-shoes
+theater:drama-masks
+circus:juggler
+camera:film-projector
+film:film-spool
+cinema:film-spool
+movie:film-spool
+car:city-car
+driver:steering-wheel
+taxi:city-car
+bus:bus
+bicycle:cycling
+bike:cycling
+motorcycle:full-motorcycle-helmet
+airplane:airplane
+flying:airplane
+flight:airplane
+door:door
+window:window
+room:door
+hotel:key
+apartment:block-house
+bridge:bridge
+mountain:mountains
+mountains:mountains
+hill:hills
+desert:desert
+paris:croissant
+moscow:ushanka
+berlin:triple-gate
+rome:coliseum
+america:cowboy-boot
+american:cowboy-boot
+africa:africa
+india:lotus
+revolution:fist
+rebel:fist
+strike:factory
+factory:factory
+work:gears
+worker:miner
+workers:miner
+time:hourglass
+clock:clockwork
+memory:brain
+memories:brain
+mind:brain
+mirror:mirror-mirror
+mask:duality-mask
+silence:silence
+secret:key-lock
+secrets:key-lock
+lost:compass
+journey:compass
+adventure:compass
+adventures:compass
+game:rolling-dices
+games:rolling-dices
+wedding:diamond-ring
+party:party-popper
+christmas:pine-tree
+cold:thermometer-cold
+hot:flame
+sweet:cupcake
+honey:honey-jar
+milk:milk-carton
+bread:sliced-bread
+wine:wine-glass
+tea:teapot
+coffee:coffee-cup
+apple:apple-core
+cherry:cherry
+orange:tangerine
+hunger:meal
+wild:deer
+animal:deer
+farm:barn
+land:field
+border:barbed-wire
+exile:suitcase
+stranger:two-shadows
+strangers:two-shadows
+friend:three-friends
+friends:three-friends
+lover:lovers
+lovers:lovers
+pain:broken-heart
+sorrow:broken-heart
+crying:tear-tracks
+tears:tear-tracks
+life:tree-roots
+lives:tree-roots
+rice:rice-cooker
+drum:drum
+drums:drum
+well:well
+stone:stone-pile
+wall:stone-wall
+tower:watchtower
+cage:cage
+chess:chess-knight
+box:boxing-glove
+football:soccer-ball
+boxer:boxing-glove
+ninja:ninja-heroic-stance
+samurai:samurai-helmet
+seven:revolver
+pirate:pirate-flag
+pirates:pirate-flag
+treasure:open-treasure-chest
+doctor:stethoscope
+nurse:stethoscope
+hospital:hospital
+grave:graveyard
+funeral:coffin
+crime:handcuffs
+thief:robber
+detective:magnifying-glass
+shadow:two-shadows
+shadows:two-shadows
+light:lantern-flame
+lights:street-light
+dust:dust-cloud
+salt:salt-shaker
+paradise:palm-tree
+lotus:lotus
+lily:lotus
+@Horror:skull-crossed-bones,bloody-sword,screaming,horned-skull,bat,haunting
+@Science-Fiction:rocket,ringed-planet,ufo,astronaut-helmet,robot-golem,satellite
+@Western:cactus,revolver,horseshoe,saloon
+@Krieg:tank,barbed-wire,pickelhaube,bayonet,mortar
+@Krimi:handcuffs,magnifying-glass,revolver,briefcase
+@Thriller:crosshair,eyeball,switchblade,phone,keyring
+@Noir:cigarette,fedora,street-light,revolver
+@Action:fist,crossed-swords,bullets,speedometer
+@Abenteuer:compass,mountains,treasure-map,sailboat
+@Fantasy:dragon-head,crystal-ball,castle,wizard-staff
+@Animation:balloons,kite,magic-hat
+@Doku:microphone,video-camera,newspaper,film-projector
+@Musik:musical-notes,guitar,grand-piano,drum
+@Sport:trophy,whistle,running-shoe
+@Superhelden:cape,fist,lightning-storm
+@Liebe:hearts,rose,lovers,lips,love-letter
+@Komödie:clown,drama-masks,banana,party-popper
+@Historisch:crown,quill-ink,scroll-unfurled,candle-flame
+@Coming-of-Age:backpack,cycling,skateboard,headphones
+@Drama:drama-masks,broken-heart,window,umbrella,street-light,candle-flame,suitcase,stairs
+@queer:lovers,lips,high-heel,drama-masks
+@revolutionär:fist,megaphone,molotov,star-flag
+@feministisch:female,fist,megaphone
+@Palästina:olive,key,house
+@antiimperialistisch:fist,barbed-wire,megaphone
+@kapitalismuskritisch:factory,cash,gears,briefcase
+@sowjetisch:sickle,factory,star-flag,wheat,ushanka,farm-tractor
+@:film-spool,film-projector,ticket,clapperboard,theater-curtains,armchair,door,road,umbrella,suitcase,telescope,bridge
+crane:heron
+cranes:heron

@@ -1,0 +1,43 @@
+    // Filmpass: Mitspielende und Duelle. Öffentlich lesbar, nur anlegen, nie ändern oder löschen.
+    match /fp_players/{h} {
+      allow read: if true;
+      allow create: if h.matches('^[a-z0-9_]{2,30}$')
+        && request.resource.data.keys().hasOnly(['name'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 30;
+    }
+    match /fp_duels/{id} {
+      allow read: if true;
+      allow create: if id.matches('^[a-z0-9]{4,20}$')
+        && request.resource.data.keys().hasOnly(['t', 'r', 'a', 'from', 'to', 'h'])
+        && request.resource.data.t is string && request.resource.data.t.size() <= 60
+        && request.resource.data.r is string && request.resource.data.r.size() <= 12
+        && request.resource.data.a is string && request.resource.data.a.size() <= 2
+        && request.resource.data.from is string && request.resource.data.from.size() == 10
+        && request.resource.data.to is string && request.resource.data.to.size() == 10
+        && request.resource.data.h is list && request.resource.data.h.size() <= 20;
+    }
+    match /fp_joins/{j} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['d', 'h'])
+        && request.resource.data.d is string && request.resource.data.h is string
+        && request.resource.data.h.matches('^[a-z0-9_]{2,30}$')
+        && j == request.resource.data.d + '__' + request.resource.data.h;
+    }
+    // Empfehlungen: öffentlich lesbar, nur anlegen
+    match /fp_recs/{id} {
+      allow read: if true;
+      allow create: if id.matches('^[a-z0-9]{6,20}$')
+        && request.resource.data.keys().hasOnly(['to', 'from', 't', 'y', 'm'])
+        && request.resource.data.to is string && request.resource.data.to.matches('^[a-z0-9_]{2,30}$')
+        && request.resource.data.from is string && request.resource.data.from.matches('^[a-z0-9_]{2,30}$')
+        && request.resource.data.t is string && request.resource.data.t.size() <= 120
+        && request.resource.data.y is int
+        && request.resource.data.m is string && request.resource.data.m.size() <= 200;
+    }
+    // Popcörnchen, Runde mit Einladung: Inhalt ist verschlüsselt, nur anlegen, nie ändern oder löschen
+    match /fp_x/{id} {
+      allow read: if true;
+      allow create: if id.matches('^[A-Za-z0-9_-]{20,64}$')
+        && request.resource.data.keys().hasOnly(['d'])
+        && request.resource.data.d is string && request.resource.data.d.size() <= 9000;
+    }

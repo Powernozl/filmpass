@@ -1,0 +1,203 @@
+# Eigene Auswahl für Popcörnchen, frei zusammengestellt am 23.12.2026. Format: Titel|Jahr
+[frauen]
+The Smiling Madame Beudet|1923
+The Adventures of Prince Achmed|1926
+Mädchen in Uniform|1931
+Meshes of the Afternoon|1943
+The Hitch-Hiker|1953
+The House Is Black|1963
+Cléo from 5 to 7|1962
+Le Bonheur|1965
+Daisies|1966
+Wings|1966
+Brief Encounters|1967
+Wanda|1970
+The Long Farewell|1971
+Sambizanga|1972
+The Night Porter|1974
+One Way or Another|1975
+Jeanne Dielman, 23, quai du Commerce, 1080 Bruxelles|1975
+India Song|1975
+Seven Beauties|1975
+Harlan County U.S.A.|1976
+News from Home|1976
+The Ascent|1977
+Girlfriends|1978
+Germany Pale Mother|1980
+Marianne and Juliane|1981
+Losing Ground|1982
+A Question of Silence|1982
+Born in Flames|1983
+Desert Hearts|1985
+Vagabond|1985
+Working Girls|1986
+Near Dark|1987
+Salaam Bombay!|1988
+Chocolat|1988
+The Asthenic Syndrome|1989
+An Angel at My Table|1990
+Europa Europa|1990
+Daughters of the Dust|1991
+Point Break|1991
+Orlando|1992
+The Piano|1993
+The Silences of the Palace|1994
+Clueless|1995
+Antonia's Line|1995
+The Watermelon Woman|1996
+Fire|1996
+Ratcatcher|1999
+Beau Travail|1999
+American Psycho|2000
+The Gleaners and I|2000
+Fat Girl|2001
+Monsoon Wedding|2001
+La Ciénaga|2001
+Real Women Have Curves|2002
+Whale Rider|2002
+Lost in Translation|2003
+Monster|2003
+At Five in the Afternoon|2003
+The Holy Girl|2004
+Me and You and Everyone We Know|2005
+Away from Her|2006
+The Headless Woman|2008
+Wendy and Lucy|2008
+The Hurt Locker|2008
+Fish Tank|2009
+The Milk of Sorrow|2009
+Winter's Bone|2010
+Tomboy|2011
+Pariah|2011
+Wadjda|2012
+Stories We Tell|2012
+The Babadook|2014
+A Girl Walks Home Alone at Night|2014
+Selma|2014
+Girlhood|2014
+Mustang|2015
+Toni Erdmann|2016
+Raw|2016
+Certain Women|2016
+On Body and Soul|2017
+Lady Bird|2017
+You Were Never Really Here|2017
+The Rider|2017
+Zama|2017
+Capernaum|2018
+Rafiki|2018
+Happy as Lazzaro|2018
+Portrait of a Lady on Fire|2019
+Atlantics|2019
+System Crasher|2019
+First Cow|2019
+Nomadland|2020
+Quo Vadis, Aida?|2020
+Petite Maman|2021
+Titane|2021
+Aftersun|2022
+Saint Omer|2022
+Anatomy of a Fall|2023
+Past Lives|2023
+All We Imagine as Light|2024
+[sowjet]
+Aelita|1924
+Strike|1925
+Battleship Potemkin|1925
+Mother|1926
+Bed and Sofa|1927
+The End of St. Petersburg|1927
+October (Ten Days that Shook the World)|1927
+Storm over Asia|1928
+Zvenigora|1928
+Arsenal|1929
+Man with a Movie Camera|1929
+The New Babylon|1929
+Earth|1930
+Salt for Svanetia|1930
+Enthusiasm|1930
+Road to Life|1931
+Outskirts|1933
+Chapaev|1934
+Jolly Fellows|1934
+Happiness|1935
+Circus|1936
+Alexander Nevsky|1938
+Volga-Volga|1938
+Ivan the Terrible, Part I|1944
+Cinderella|1947
+Cossacks of the Kuban|1950
+Carnival Night|1956
+The Forty-First|1956
+The Cranes Are Flying|1957
+The Communist|1958
+Ballad of a Soldier|1959
+Fate of a Man|1959
+The Lady with the Dog|1960
+Letter Never Sent|1960
+Clear Skies|1961
+The Girls|1961
+Amphibian Man|1962
+Ivan's Childhood|1962
+Nine Days of One Year|1962
+An Optimistic Tragedy|1963
+Walking the Streets of Moscow|1964
+Welcome, or No Trespassing|1964
+Hamlet|1964
+I Am Cuba|1964
+Father of a Soldier|1965
+Shadows of Forgotten Ancestors|1965
+Operation Y and Other Shurik's Adventures|1965
+Time, Forward!|1965
+The First Teacher|1965
+Andrei Rublev|1966
+Beware of the Car|1966
+War and Peace|1966
+Wings|1966
+Brief Encounters|1967
+Kidnapping, Caucasian Style|1967
+Viy|1967
+July Rain|1967
+Commissar|1967
+Two Comrades Were Serving|1968
+The Color of Pomegranates|1969
+The Diamond Arm|1969
+White Sun of the Desert|1970
+King Lear|1970
+Gentlemen of Fortune|1971
+The Long Farewell|1971
+Trial on the Road|1971
+Solaris|1972
+The Dawns Here Are Quiet|1972
+Ivan Vasilyevich Changes His Profession|1973
+The Red Snowball Tree|1974
+At Home Among Strangers|1974
+Afonya|1975
+Mirror|1975
+Dersu Uzala|1975
+Hedgehog in the Fog|1975
+A Slave of Love|1976
+The Irony of Fate, or Enjoy Your Bath!|1976
+The Ascent|1977
+Mimino|1977
+Office Romance|1977
+An Unfinished Piece for Player Piano|1977
+Autumn Marathon|1979
+Stalker|1979
+Siberiade|1979
+Tale of Tales|1979
+Moscow Does Not Believe in Tears|1980
+Station for Two|1982
+Blue Mountains, or an Unbelievable Story|1983
+My Friend Ivan Lapshin|1985
+Come and See|1985
+Repentance|1984
+Kin-dza-dza!|1986
+Dead Man's Letters|1986
+Assa|1987
+The Cold Summer of 1953|1987
+Little Vera|1988
+Zerograd|1988
+Ashik Kerib|1988
+The Needle|1988
+The Asthenic Syndrome|1989

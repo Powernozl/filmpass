@@ -1,0 +1,34 @@
+name: Letterboxd-Abgleich
+on:
+  schedule:
+    - cron: "23 */3 * * *"   # alle drei Stunden
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cryptography
+      - run: python tools/sync.py
+        env:
+          EINLADUNG: ${{ secrets.EINLADUNG }}
+      - run: |
+          git config user.name "filmpass-bot"
+          git config user.email "filmpass-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          # Beim Umstellen auf Einladung: Verlauf mit den offenen Einträgen verwerfen
+          if git diff --cached --name-only --diff-filter=A | grep -qx "data/runde.txt"; then
+            git checkout -q --orphan neu && git commit -qm "Popcörnchen, Runde nur mit Einladung (TMDB is not used, see TMDB.md)" && git push -qf origin HEAD:main
+            exit
+          fi
+          git commit -qm "Letterboxd-Abgleich"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

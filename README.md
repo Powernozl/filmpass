@@ -1,0 +1,38 @@
+# Popcörnchen
+
+Filme sammeln, Challenges und Duelle mit Freund:innen. App: https://powernozl.github.io/filmpass/
+
+- `index.html`, `app.js`: die App
+- `data.js`: Filmkatalog, 100er-Listen, Gratis-Links und Karte
+- `net.js`: Datenquellen (GitHub, Firebase, Wikidata)
+- `data/players.json`: fest eingetragene Mitspielende
+- `data/feeds.json`: Letterboxd-Einträge, wird automatisch geschrieben
+- `motive.js`: Symbole für die Plakate, Zuordnung in `katalog/motive.txt`
+- `tools/sync.py` und `.github/workflows/sync.yml`: Abgleich alle drei Stunden über die öffentlichen RSS-Feeds
+- `tools/firestore-filmpass.rules`: Firebase-Regeln für Mitspielende und Duelle
+- `p/`: einmalig importierte alte Filme
+- `katalog/themen.txt`, `katalog/listen.txt`, `katalog/eigene.txt`: Themenfilme und Listen zum Ergänzen, danach `python3 tools/katalog.py` ausführen
+- `data/meta.json`: Cast, Genres, Studios (Wikidata)
+
+> **TMDB is not used.** No TMDB API, data or images. **TMDB wird nicht genutzt.** Details: [TMDB.md](TMDB.md)
+
+## Nur mit Einladung
+
+Ist das Secret `EINLADUNG` gesetzt, liegen Namen, Filme und Duelle nur noch verschlüsselt in `data/runde.txt` und in Firebase (`fp_x`). Lesbar sind sie nur mit dem Einladungscode. Einrichten: App öffnen mit `#einrichten` am Ende des Links.
+
+## Zweck und Nutzung
+
+Popcörnchen ist ein privates Hobbyprojekt, **nur für den persönlichen, nicht kommerziellen Gebrauch und zum Spaß**. Keine Werbung, keine Einnahmen, kein Verkauf. Eine kommerzielle Nutzung ist nicht vorgesehen und nicht erlaubt.
+
+*This is a private, non-commercial hobby project for personal use only. No ads, no revenue. Commercial use is not permitted.*
+
+## Quellen und Rechte
+
+- Filmdaten: Wikidata (CC0). Auszüge aus Wikipedia werden live geladen (CC BY-SA 4.0).
+- Plakate gestaltet die App selbst, es werden keine echten Filmplakate gezeigt oder gespeichert. Symbole: [game-icons.net](https://game-icons.net) (Lorc, Delapouite und andere, CC BY 3.0), verkleinert und umgefärbt. Schrift: Anton (SIL Open Font License).
+- Gratis-Links nur zu Kanälen der Rechteinhaber und zu öffentlichen Einrichtungen.
+- Es werden nur RSS-Feeds von Personen gelesen, die sich selbst angemeldet haben.
+- JSZip: MIT-Lizenz, siehe `lib/`.
+- Schriften: Dela Gothic One und Instrument Sans, SIL Open Font License, siehe `fonts/`.
+- Kein Angebot von Letterboxd und nicht mit Letterboxd verbunden.
+- Löschwünsche und Hinweise: [Issues](https://github.com/Powernozl/filmpass/issues)
