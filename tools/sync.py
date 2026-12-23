@@ -181,7 +181,7 @@ def main():
     for h, q in P.items():
         if not q["lb"] or not re.fullmatch(r"[a-z0-9_]{2,30}", q["lb"]) or q["lb"].startswith("pk__"): continue
         try: root = ET.fromstring(get(f"https://letterboxd.com/{q['lb']}/rss/"))
-        except Exception as e: errors[h] = str(e)[:80]; print("Ein Profil war nicht lesbar"); continue
+        except Exception as e: errors[h] = str(e)[:80]; print("Ein Profil war nicht lesbar:", str(e)[:60].replace(q["lb"], "…"), "| Länge", len(q["lb"]), "| Kurzlink" if q["lb"] in db.get("short", {}).values() else ""); continue
         ok += 1
         rows = db["feeds"].setdefault(h, [])
         at = {(r[0], r[1], r[3]): i for i, r in enumerate(rows)}
