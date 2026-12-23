@@ -230,6 +230,13 @@ def films_meta(db):
         m = meta_wikidata(todo, tm)
         for k in todo: old[k] = {**old.get(k, {}), **m.get(k, {"wk": week, "c": [], "g": [], "s": [], "p": []})}
         print(len(todo), "Filme bei Wikidata nachgeschlagen,", len(m), "gefunden")
+    # Adresse der Filmseite bei Letterboxd (Wikidata P6127), je Film nur einmal
+    ohne = [o for o in old.values() if o.get("w") and "l" not in o]
+    for i in range(0, len(ohne), 300):
+        S = {r["f"]: r["s"] for r in sparql("SELECT ?f ?s WHERE{VALUES ?f{" + " ".join("wd:" + o["w"] for o in ohne[i:i + 300]) + "} ?f wdt:P6127 ?s}")}
+        if not S: break
+        for o in ohne[i:i + 300]: s = S.get(o["w"], ""); o["l"] = s if re.fullmatch(r"[a-z0-9-]+", s) else ""
+        time.sleep(1)
     p.write_text(json.dumps(old, ensure_ascii=False, separators=(",", ":")).replace('},"', '},\n"'), "utf-8")
 
 if __name__ == "__main__": main()
