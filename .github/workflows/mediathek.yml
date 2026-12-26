@@ -17,11 +17,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: python tools/mediathek.py
-      - run: python tools/filmfriend.py || true
+      - run: python tools/dienste.py || true
       - run: |
           git config user.name "filmpass-bot"
           git config user.email "filmpass-bot@users.noreply.github.com"
-          git add data/tv.json data/tv-stand.json data/ff.json
+          git add data/tv.json data/tv-stand.json data/ff.json data/dienste.json
           git diff --cached --quiet && exit 0
           git commit -qm "Mediatheken-Abgleich"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
