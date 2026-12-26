@@ -31,6 +31,10 @@ Popcörnchen ist ein privates Hobbyprojekt, **nur für den persönlichen, nicht 
 - Filmdaten: Wikidata (CC0). Auszüge aus Wikipedia werden live geladen (CC BY-SA 4.0).
 - Plakate gestaltet die App selbst, es werden keine echten Filmplakate gezeigt oder gespeichert. Symbole: [game-icons.net](https://game-icons.net) (Lorc, Delapouite und andere, CC BY 3.0), verkleinert und umgefärbt. Schrift: Anton (SIL Open Font License). Die Plakate der Dune-Filme und die Dünenlandschaft im Dune-Design sind eigens gezeichnet (`tools/plakate.py`), ohne Vorlagen aus echten Plakaten, ohne Figuren und Logos. Die Schrift dieses Designs ist Michroma (SIL Open Font License).
 - Gratis-Links nur zu Kanälen der Rechteinhaber und zu öffentlichen Einrichtungen.
+- Mediatheken: Filmliste von MediathekView (Quelle genannt, einmal täglich geladen über `tools/mediathek.py`). Übernommen werden Titel, Sender, Datum, Länge und Link, keine Beschreibungen, Bilder oder Videos.
+- `data/frei.json`: frei nutzbare Langfilme bei Wikimedia Commons (`tools/frei.py`). Nur Filme, bei denen Regie, Drehbuch und Musik seit über 70 Jahren tot sind.
+- JustWatch und filmfriend werden nur verlinkt.
+- Nicht verlinkt: Archive ohne Rechte an den Filmen.
 - Es werden nur RSS-Feeds von Personen gelesen, die sich selbst angemeldet haben.
 - JSZip: MIT-Lizenz, siehe `lib/`.
 - Schriften: Dela Gothic One und Instrument Sans, SIL Open Font License, siehe `fonts/`.

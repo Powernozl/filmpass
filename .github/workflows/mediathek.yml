@@ -1,0 +1,26 @@
+name: Mediatheken
+on:
+  schedule:
+    - cron: "41 3 * * *"   # einmal am Tag, nachts
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mediathek
+jobs:
+  suchen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/mediathek.py
+      - run: |
+          git config user.name "filmpass-bot"
+          git config user.email "filmpass-bot@users.noreply.github.com"
+          git add data/tv.json data/tv-stand.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Mediatheken-Abgleich"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
