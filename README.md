@@ -33,7 +33,7 @@ Popcörnchen ist ein privates Hobbyprojekt, **nur für den persönlichen, nicht 
 - Gratis-Links nur zu Kanälen der Rechteinhaber und zu öffentlichen Einrichtungen.
 - Mediatheken: Filmliste von MediathekView (Quelle genannt, einmal täglich geladen über `tools/mediathek.py`). Übernommen werden Titel, Sender, Datum, Länge und Link, keine Beschreibungen, Bilder oder Videos.
 - `data/frei.json`: frei nutzbare Langfilme bei Wikimedia Commons (`tools/frei.py`). Nur Filme, bei denen Regie, Drehbuch und Musik seit über 70 Jahren tot sind.
-- JustWatch und filmfriend werden nur verlinkt.
+- JustWatch und filmfriend werden nur verlinkt. Filmfriend-Kennungen kommen aus Wikidata (`tools/filmfriend.py`), die Seite selbst wird nicht ausgelesen.
 - Nicht verlinkt: Archive ohne Rechte an den Filmen.
 - Es werden nur RSS-Feeds von Personen gelesen, die sich selbst angemeldet haben.
 - JSZip: MIT-Lizenz, siehe `lib/`.
