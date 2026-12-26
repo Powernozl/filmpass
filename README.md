@@ -29,7 +29,7 @@ Popcörnchen ist ein privates Hobbyprojekt, **nur für den persönlichen, nicht 
 ## Quellen und Rechte
 
 - Filmdaten: Wikidata (CC0). Auszüge aus Wikipedia werden live geladen (CC BY-SA 4.0).
-- Plakate gestaltet die App selbst, es werden keine echten Filmplakate gezeigt oder gespeichert. Symbole: [game-icons.net](https://game-icons.net) (Lorc, Delapouite und andere, CC BY 3.0), verkleinert und umgefärbt. Schrift: Anton (SIL Open Font License).
+- Plakate gestaltet die App selbst, es werden keine echten Filmplakate gezeigt oder gespeichert. Symbole: [game-icons.net](https://game-icons.net) (Lorc, Delapouite und andere, CC BY 3.0), verkleinert und umgefärbt. Schrift: Anton (SIL Open Font License). Die Plakate der Dune-Filme und die Dünenlandschaft im Dune-Design sind eigens gezeichnet (`tools/plakate.py`), ohne Vorlagen aus echten Plakaten, ohne Figuren und Logos. Die Schrift dieses Designs ist Michroma (SIL Open Font License).
 - Gratis-Links nur zu Kanälen der Rechteinhaber und zu öffentlichen Einrichtungen.
 - Es werden nur RSS-Feeds von Personen gelesen, die sich selbst angemeldet haben.
 - JSZip: MIT-Lizenz, siehe `lib/`.
