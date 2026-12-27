@@ -74,6 +74,8 @@ N.weg=async h=>['90f59d438e83a02827d843cc'].includes([...new Uint8Array(await cr
 /* Filmabend: Zug Nr. n eines Abends lesen (null = noch nicht da) oder anlegen (false = jemand war schneller) */
 N.ev=async(id,n)=>{try{const d=await json(FS+'fp_x/'+await idOf('fp_abend|'+id+'|'+n),{cache:'no-store'});return(await dec(raw(d.fields.d))).o}catch(e){if(e.status==404)return null;throw e}};
 N.evAdd=async(id,n,o)=>{try{await json(FS+'fp_x?documentId='+encodeURIComponent(await idOf('fp_abend|'+id+'|'+n)),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{d:val(await enc({c:'fp_abend',i:id+'|'+n,o}))}})});return true}catch(e){if(e.status==409)return false;throw e}};
+/* Laufzeit in Minuten aus Wikidata */
+N.min=async(w,t,de,y)=>{const e=s=>'"'+String(s).replace(/[\\\n\r]/g,' ').replace(/"/g,'\\"')+'"',r=await sparql(/^Q\d+$/.test(w||'')?`SELECT ?m WHERE{wd:${w} wdt:P2047 ?m}`:`SELECT DISTINCT ?f ?m WHERE{VALUES ?l{${e(t)}@en ${e(t)}@mul ${e(de||t)}@de} ?f rdfs:label ?l; wdt:P2047 ?m; wdt:P577 ?d. FILTER(ABS(YEAR(?d)-${+y||0})<=1)}`);if(new Set(r.map(x=>x.f)).size>1)return 0;const m=r.map(x=>Math.round(+x.m)).filter(x=>x>=20&&x<900).sort((a,b)=>a-b);return m[0]||0};
 N.invite=u=>u+'#rein-'+KC;N.add=put;
 async function load(){const n=u=>json(u,{cache:'no-store'}),s=(p,f)=>p.catch(()=>f);let bd=null,X={};
 const rt=await fetch('data/runde.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'',()=>'');N.gated=rt.length>40;
