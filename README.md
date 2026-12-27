@@ -20,6 +20,10 @@ Filme sammeln, Challenges und Duelle mit Freund:innen. App: https://powernozl.gi
 
 Ist das Secret `EINLADUNG` gesetzt, liegen Namen, Filme und Duelle nur noch verschlüsselt in `data/runde.txt` und in Firebase (`fp_x`). Lesbar sind sie nur mit dem Einladungscode. Einrichten: App öffnen mit `#einrichten` am Ende des Links.
 
+## Filmabend
+
+Gemeinsam einen Film finden: „Rauswählen“ (alle schlagen 1 bis 3 Filme vor, reihum fliegt einer raus, dann wird abgestimmt), „Wischen“ und „Drei für euch“. Die Handys gleichen sich über einzelne, nummerierte Züge ab, die wie alles andere mit dem Einladungscode verschlüsselt sind. Eine Watchlist sieht die Runde nur, wenn jemand sie selbst teilt.
+
 ## Zweck und Nutzung
 
 Popcörnchen ist ein privates Hobbyprojekt, **nur für den persönlichen, nicht kommerziellen Gebrauch und zum Spaß**. Keine Werbung, keine Einnahmen, kein Verkauf. Eine kommerzielle Nutzung ist nicht vorgesehen und nicht erlaubt.
