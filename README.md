@@ -24,6 +24,10 @@ Ist das Secret `EINLADUNG` gesetzt, liegen Namen, Filme und Duelle nur noch vers
 
 Gemeinsam einen Film finden: „Rauswählen“ (alle schlagen 1 bis 3 Filme vor, reihum fliegt einer raus, dann wird abgestimmt), „Wischen“ und „Drei für euch“. Die Handys gleichen sich über einzelne, nummerierte Züge ab, die wie alles andere mit dem Einladungscode verschlüsselt sind. Eine Watchlist sieht die Runde nur, wenn jemand sie selbst teilt.
 
+## Laufzeiten, Lieblingsleute und Design
+
+Laufzeiten (`data/min.json`, erzeugt mit `tools/minuten.py`) und Filmografien der Lieblingsleute kommen aus Wikidata (CC0). „Früher gesehen“, „Weitergucken“, Lieblingsfigur und Zitat bleiben auf dem Gerät. Das Design „Memento mori“ ist eine eigene Zeichnung nach alten Vanitas-Motiven und enthält kein Material aus Filmen. Schrift: Grenze Gotisch (SIL Open Font License, `fonts/LICENSE-GrenzeGotisch.txt`).
+
 ## Zweck und Nutzung
 
 Popcörnchen ist ein privates Hobbyprojekt, **nur für den persönlichen, nicht kommerziellen Gebrauch und zum Spaß**. Keine Werbung, keine Einnahmen, kein Verkauf. Eine kommerzielle Nutzung ist nicht vorgesehen und nicht erlaubt.
