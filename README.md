@@ -28,6 +28,10 @@ Gemeinsam einen Film finden: „Rauswählen“ (alle schlagen 1 bis 3 Filme vor,
 
 Laufzeiten (`data/min.json`, erzeugt mit `tools/minuten.py`), die Kategorien für „Kenn ich“ (`data/kennen.json`, `tools/kennen.py`) und Filmografien der Lieblingsleute kommen aus Wikidata (CC0). „Kenn ich“, „Weitergucken“, Lieblingsfigur und Zitat bleiben auf dem Gerät. Das Design „Memento mori“ ist eine eigene Zeichnung nach alten Vanitas-Motiven und enthält kein Material aus Filmen. Schrift: Grenze Gotisch (SIL Open Font License, `fonts/LICENSE-GrenzeGotisch.txt`).
 
+## Eigene Geräte abgleichen
+
+„Geräte verbinden“ im Profil erzeugt einen Code. Damit gleichen sich zum Beispiel Handy und Tablet derselben Person ab. Übertragen werden nur Änderungen, verschlüsselt (AES-GCM) mit einem Schlüssel aus diesem Code, den die Runde nicht kennt. Die Einträge liegen in `fp_x` mit Kennungen ab `zzzz` und werden beim normalen Laden übersprungen.
+
 ## Zweck und Nutzung
 
 Popcörnchen ist ein privates Hobbyprojekt, **nur für den persönlichen, nicht kommerziellen Gebrauch und zum Spaß**. Keine Werbung, keine Einnahmen, kein Verkauf. Eine kommerzielle Nutzung ist nicht vorgesehen und nicht erlaubt.

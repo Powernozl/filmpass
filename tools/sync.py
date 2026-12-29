@@ -39,6 +39,8 @@ def fire(c):
         d = json.loads(get(FS + c + "?pageSize=300" + (f"&pageToken={token}" if token else "")))
         for x in d.get("documents", []): out[x["name"].rsplit("/", 1)[-1]] = {k: v.get("stringValue", "") for k, v in x.get("fields", {}).items()}
         token = d.get("nextPageToken", "")
+        # „zzzz“: Abgleich eigener Geräte, für die Runde ohne Bedeutung. Steht am Ende der Liste.
+        if any(k.startswith("zzzz") for k in out): return {k: v for k, v in out.items() if not k.startswith("zzzz")}
         if not token: return out
 
 def players(db, dec=None):
