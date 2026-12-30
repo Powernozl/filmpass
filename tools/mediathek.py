@@ -44,9 +44,16 @@ SPR = re.compile(r"\s*[\(\[|-]+\s*(?:Originalversion[^)]*|Originalfassung[^)]*|O
 NAMEN = {"ARTE.DE": "Arte", "3Sat": "3sat", "ARD": "ARD", "ZDF": "ZDF", "ZDFneo": "ZDF", "ZDFinfo": "ZDF", "ZDF-tivi": "ZDF", "KiKA": "KiKA", "SRF": "SRF", "ORF": "ORF", "DW": "DW"}
 AUSLAND = {"ARTE.FR", "ARTE.ES", "ARTE.PL", "ARTE.EN", "ARTE.IT", "Funk.net", "PHOENIX", "tagesschau24", "SRF"}
 
+# Originalfassungen stehen in der Filmliste als eigener Eintrag, oft mit derselben Adresse: {Adresse: "ov" oder "omu"}
+ORIG = re.compile(r"[\(\[|-]\s*(?:Original(?:version|fassung|ton)|OmU\b|OV\b)", re.I); OVU = {}
+def ton(o):
+    """ov/omu: auch im Original, de: ausländischer Film nur auf Deutsch, leer: unbekannt. Nur bei der ARD ist die Liste vollständig genug für „de“."""
+    return OVU.get(o["u"]) or ("de" if o["s"] == "ARD" and (o["cc"] or [""])[0] not in ("", "DE", "AT", "CH") else "")
+
 def kandidaten():
-    K = {}
+    K, Z = {}, defaultdict(list)
     for r in liste():
+        if r[0] not in AUSLAND and ORIG.search(r[2]) and not re.search("Audiodes", r[2]): OVU[re.sub("^http:", "https:", r[9])] = "omu" if re.search(r"OmU|Untertitel", r[2]) else "ov"
         s, th, ti = r[0], r[1], r[2].strip()
         if s in AUSLAND or r[5].count(":") != 2: continue
         h, m, q = map(int, r[5].split(":")); mi = h * 60 + m + (q > 29)
@@ -63,13 +70,19 @@ def kandidaten():
         if len(ti) < 2: continue
         cc = [LAND[x] for x in re.findall(LA, a[2])] if a else []
         o = {"t": ti, "y": int(a[3]) if a else 0, "cc": cc[:1], "alle": cc, "s": NAMEN.get(s, "ARD"), "u": re.sub("^http:", "https:", r[9]), "d": dt.date.fromtimestamp(t0).isoformat(), "m": mi, "art": "tv" if tv or (a and (a[1] or "").startswith("Fernseh")) else "doku" if re.search(r"dok", th + (a[1] or "" if a else ""), re.I) else "kino", "txt": r[7][:600], "ov": bool(re.search(r"Original|OmU|\bOV\b", r[2]))}
-        k = norm(ti); alt = K.get(k)
+        k = norm(ti); alt = K.get(k); Z[k].append(o)
         # Dieselbe Fassung mehrfach: deutsche Fassung vor Original, neuere vor älterer
         if not alt or (alt["ov"], -int(alt["d"].replace("-", ""))) > (o["ov"], -int(o["d"].replace("-", ""))):
             if alt: o["y"], o["cc"], o["alle"] = o["y"] or alt["y"], o["cc"] or alt["cc"], o["alle"] or alt["alle"]
             K[k] = o
         elif not alt["y"]: alt["y"], alt["cc"], alt["alle"] = o["y"], o["cc"], o["alle"]
-    return list(K.values())
+    # Hat nur ein anderer Sender die Originalfassung, kommt dessen Eintrag zusätzlich mit. Welcher bleibt, entscheidet main().
+    L = list(K.values())
+    for k, o in K.items():
+        if o["u"] in OVU: continue
+        z = max((x for x in Z[k] if x["u"] in OVU and abs(x["m"] - o["m"]) < 9), key=lambda x: x["d"], default=None)
+        if z: L.append({**z, "y": z["y"] or o["y"], "cc": z["cc"] or o["cc"], "alle": z["alle"] or o["alle"]})
+    return L
 
 def teile(t):
     """Mögliche Schreibweisen: ganzer Titel, ohne Untertitel, nur Untertitel"""
@@ -181,12 +194,13 @@ def main():
     if AUS.exists():
         for f in json.loads(AUS.read_text("utf-8"))["f"]: alt[f[6]] = f[8]
     out, da = [], set()
-    for o in sorted(K, key=lambda o: o["d"], reverse=True):
+    for o in sorted(sorted(K, key=lambda o: o["d"], reverse=True), key=lambda o: o["u"] not in OVU):
         k = o.get("w") or norm(o["t"])
         if k in da: continue
         da.add(k); de = o.get("de", "")
         # seit wann in dieser Liste: für „Neu dabei“
-        out.append([o["t"], o["y"], (o["cc"] or [""])[0], o.get("dir", ""), o.get("g", ""), o.get("x", ""), o["u"], o["s"], alt.get(o["u"]) or (HEUTE.date().isoformat() if alt else o["d"]), o["m"], o["art"], de if norm(de) != norm(o["t"]) else "", o.get("l", ""), o.get("n", 0), "/".join(o.get("ge", [])), o["bis"]])
+        out.append([o["t"], o["y"], (o["cc"] or [""])[0], o.get("dir", ""), o.get("g", ""), o.get("x", ""), o["u"], o["s"], alt.get(o["u"]) or (HEUTE.date().isoformat() if alt else o["d"]), o["m"], o["art"], de if norm(de) != norm(o["t"]) else "", o.get("l", ""), o.get("n", 0), "/".join(o.get("ge", [])), o["bis"], ton(o)])
+    out.sort(key=lambda f: f[8], reverse=True)
     erk = sum(1 for o in K if o.get("w")); print("Erkannt:", erk, "von", len(K), "| Länder:", len({f[2] for f in out if f[2]}))
     AUS.write_text(json.dumps({"at": HEUTE.isoformat(timespec="minutes"), "f": out}, ensure_ascii=False, separators=(",", ":")), "utf-8")
 if __name__ == "__main__": main()
